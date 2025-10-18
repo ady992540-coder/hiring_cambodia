@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS 公司招聘 - 职业机会</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Sử dụng phông chữ hỗ trợ tiếng Trung -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- TẤT CẢ CSS VÀ JS ĐƯỢC GIỮ TRONG MỘT FILE DUY NHẤT -->
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+        }
+        .nav-button.active {
+            background-color: #10B981;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .nav-button:not(.active) {
+            background-color: white;
+            color: #374151;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #10B981;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        input[type=range]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #10B981;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        .lang-btn {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            border: 1px solid transparent;
+            transition: background-color 0.2s;
+        }
+        .lang-btn.active-lang {
+            background-color: #d1fae5;
+            border-color: #10b981;
+            color: #059669;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        
+        <header class="text-center mb-8">
+             <div class="flex justify-end mb-4">
+                <a href="index.html" class="lang-btn border border-gray-300">VI</a>
+                <a href="index_en.html" class="lang-btn ml-2 border border-gray-300">EN</a>
+                <a href="index_zh.html" class="lang-btn ml-2 active-lang">ZH</a>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">RS 公司</h1>
+            <p class="text-lg md:text-xl text-gray-500 mt-2">加密货币投资公司 - 招聘美国和欧洲员工</p>
+        </header>
+
+        <nav class="flex justify-center items-center space-x-2 md:space-x-4 mb-8">
+            <button id="btnModel" class="nav-button font-semibold py-3 px-6 rounded-lg shadow-sm active">
+                👩‍💼 模特职位
+            </button>
+            <button id="btnMarketing" class="nav-button font-semibold py-3 px-6 rounded-lg shadow-sm">
+                📈 营销职位
+            </button>
+        </nav>
+
+        <main id="contentArea">
+            <div id="modelContent">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-emerald-600">模特职位信息</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">该职位侧重于利用个人形象建立信任并推广平台。以下是详细要求、薪资和诱人的佣金结构。</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-semibold border-b-2 border-emerald-500 pb-2">工作要求</h3>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">工作时间</strong>: 10 小时/天.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">形象要求</strong>: 使用真实面孔进行视频通话和拍照.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">知识</strong>: 需要基本的商业知识.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">态度</strong>: 良好、灵活、专业.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">外语</strong>: 流利的英语 (四项技能).</span></li>
+                            </ul>
+                        </div>
+                        <div class="space-y-6">
+                             <h3 class="text-2xl font-semibold border-b-2 border-emerald-500 pb-2">薪资与福利</h3>
+                             <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-lg">
+                                 <p class="font-bold text-lg text-emerald-800">基本工资</p>
+                                 <p class="text-3xl font-bold text-emerald-600">2,000 – 6,000 <span class="text-xl">美元/月</span></p>
+                             </div>
+                             <div class="bg-gray-50 border border-gray-200 p-4 rounded-lg">
+                                <p class="font-bold text-lg text-gray-800">休假</p>
+                                <p class="text-3xl font-bold text-gray-600">2 <span class="text-xl">天/月</span></p>
+                             </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-semibold text-center mb-2">佣金估算</h3>
+                        <p class="text-center text-gray-600 mb-6">使用滑块查看您的潜在收入.</p>
+                        <div class="max-w-xl mx-auto bg-gray-50 p-6 rounded-lg border">
+                            <label for="modelSalesInput" class="block font-semibold mb-2">销售额 (USD)</label>
+                            <input type="number" id="modelSalesInput" min="0" max="200000" step="1000" class="w-full p-2 border rounded-md mb-4" value="50000">
+                            <input type="range" id="modelSales" min="0" max="200000" step="1000" value="50000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="text-center mt-4">
+                                <p class="text-lg">预计佣金:</p>
+                                <p id="modelCommissionResult" class="text-3xl font-bold text-emerald-600">$250.00</p>
+                            </div>
+                        </div>
+                        <div class="chart-container mt-8">
+                            <canvas id="modelCommissionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="marketingContent" class="hidden">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-sky-600">营销职位信息</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">该职位需要沟通和人际交往能力来寻找和发展潜在客户。探索要求、福利和创新的佣金结构。</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-semibold border-b-2 border-sky-500 pb-2">工作要求</h3>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">工作时间</strong>: 12 小时/天.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">合同</strong>: 签订 12 个月合同 (强制性).</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">客户搜索</strong>: 通过约会应用结识朋友 (15–20 人/天).</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">客户发展</strong>: 筛选并发展潜在客户.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">沟通</strong>: 灵活, 建立信任.</span></li>
+                            </ul>
+                        </div>
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-semibold border-b-2 border-sky-500 pb-2">薪资与福利</h3>
+                            <div class="bg-sky-50 border border-sky-200 p-4 rounded-lg mb-4">
+                                <p class="font-bold text-lg text-sky-800">基本工资</p>
+                                <p class="text-3xl font-bold text-sky-600">1,200 <span class="text-xl">美元/月</span></p>
+                            </div>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">全面支持</strong>: 机票、签证、食宿 (酒店 + 用餐区).</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">生日奖金</strong>: 700 RMB.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">勤奋津贴</strong>: 如果不休息，500 RMB.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">绩效奖金</strong>: 如果销售额达到 10 万美元，奖励 iPhone.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">其他奖金</strong>: 新存款奖金.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-semibold text-center mb-2">佣金估算</h3>
+                        <p class="text-center text-gray-600 mb-6">使用滑块查看您的潜在收入.</p>
+                        <div class="max-w-xl mx-auto bg-gray-50 p-6 rounded-lg border">
+                            <label for="marketingSalesInput" class="block font-semibold mb-2">销售额 (USD)</label>
+                            <input type="number" id="marketingSalesInput" min="0" max="300000" step="1000" class="w-full p-2 border rounded-md mb-4" value="75000">
+                            <input type="range" id="marketingSales" min="0" max="300000" step="1000" value="75000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="text-center mt-4">
+                                <p class="text-lg">预计佣金:</p>
+                                <p id="marketingCommissionResult" class="text-3xl font-bold text-sky-600">$9,000.00</p>
+                            </div>
+                        </div>
+                        <div class="chart-container mt-8">
+                            <canvas id="marketingCommissionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <section class="mt-12 bg-gray-800 text-white p-6 md:p-8 rounded-2xl shadow-lg">
+                <h2 class="text-3xl font-bold text-center mb-6">⚠️ 一般条款和约束</h2>
+                <div class="max-w-3xl mx-auto space-y-4 text-gray-300">
+                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white">违约</strong>: 如果员工工作不满 12 个月，必须报销机票和签证的全部费用.</span></p>
+                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white">绩效要求</strong>: 连续 2 个月没有销售额可能会导致减薪.</span></p>
+                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white">流程合规</strong>: 必须严格遵守经理 (leader) 制定的所有工作流程.</span></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnModel = document.getElementById('btnModel');
+            const btnMarketing = document.getElementById('btnMarketing');
+            const modelContent = document.getElementById('modelContent');
+            const marketingContent = document.getElementById('marketingContent');
+
+            const modelSalesSlider = document.getElementById('modelSales');
+            const modelSalesInput = document.getElementById('modelSalesInput');
+            const modelCommissionResult = document.getElementById('modelCommissionResult');
+            
+            const marketingSalesSlider = document.getElementById('marketingSales');
+            const marketingSalesInput = document.getElementById('marketingSalesInput');
+            const marketingCommissionResult = document.getElementById('marketingCommissionResult');
+
+            const formatter = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+            });
+            
+            // Labels and data are fixed in Chinese for this file
+            const zhLabels = {
+                modelTiers: ['低于 10 万美元', '10 万美元起'],
+                marketingTiers: ['0-1 万美元', '1-2 万美元', '2-5 万美元', '5-15 万美元', '15-25 万美元', '>25 万美元'],
+                modelChartLabel: '模特佣金比率 (%)',
+                marketingChartLabel: '营销佣金比率 (%)',
+                chartYAxis: '佣金:',
+            };
+
+
+            // Commission Tier Data (Rates are fixed percentages/100)
+            const modelCommissionTiers = [
+                { limit: 100000, rate: 0.005 }, // 0.5%
+                { limit: Infinity, rate: 0.01 }  // 1%
+            ];
+
+            const marketingCommissionTiers = [
+                { limit: 10000, rate: 0.05 },  // 5%
+                { limit: 20000, rate: 0.07 },  // 7%
+                { limit: 50000, rate: 0.09 },  // 9%
+                { limit: 150000, rate: 0.12 }, // 12%
+                { limit: 250000, rate: 0.15 }, // 15%
+                { limit: Infinity, rate: 0.20 } // 20%
+            ];
+
+            let modelChart, marketingChart;
+            
+            function calculateCommission(sales, tiers) {
+                const tier = tiers.find(t => sales < t.limit);
+                return sales * (tier ? tier.rate : tiers[tiers.length - 1].rate);
+            }
+            
+            function updateModelCalculator() {
+                const sales = parseFloat(modelSalesInput.value) || 0;
+                const clampedSales = Math.min(Math.max(sales, 0), 200000);
+                if (sales !== clampedSales) modelSalesInput.value = clampedSales;
+
+                if (modelSalesSlider.value !== String(clampedSales)) modelSalesSlider.value = clampedSales;
+
+                const commission = calculateCommission(clampedSales, modelCommissionTiers);
+                modelCommissionResult.textContent = formatter.format(commission);
+                updateChartHighlight(modelChart, clampedSales);
+            }
+            
+            function updateMarketingCalculator() {
+                const sales = parseFloat(marketingSalesInput.value) || 0;
+                const clampedSales = Math.min(Math.max(sales, 0), 300000);
+                if (sales !== clampedSales) marketingSalesInput.value = clampedSales;
+
+                if (marketingSalesSlider.value !== String(clampedSales)) marketingSalesSlider.value = clampedSales;
+                
+                const commission = calculateCommission(clampedSales, marketingCommissionTiers);
+                marketingCommissionResult.textContent = formatter.format(commission);
+                updateChartHighlight(marketingChart, clampedSales);
+            }
+
+            modelSalesSlider.addEventListener('input', (e) => {
+                modelSalesInput.value = e.target.value;
+                updateModelCalculator();
+            });
+            modelSalesInput.addEventListener('input', updateModelCalculator);
+            
+            marketingSalesSlider.addEventListener('input', (e) => {
+                marketingSalesInput.value = e.target.value;
+                updateMarketingCalculator();
+            });
+            marketingSalesInput.addEventListener('input', updateMarketingCalculator);
+
+            btnModel.addEventListener('click', () => {
+                modelContent.classList.remove('hidden');
+                marketingContent.classList.add('hidden');
+                btnModel.classList.add('active');
+                btnMarketing.classList.remove('active');
+            });
+
+            btnMarketing.addEventListener('click', () => {
+                modelContent.classList.add('hidden');
+                marketingContent.classList.remove('hidden');
+                btnModel.classList.remove('active');
+                btnMarketing.classList.add('active');
+            });
+            
+            function getHighlightColors(sales, tiers, baseBg, highlightBg) {
+                let activeIndex = tiers.findIndex(t => sales < t.limit);
+                if (activeIndex === -1) {
+                    activeIndex = tiers.length - 1;
+                }
+
+                const labelsCount = tiers.length;
+                const bgColors = Array(labelsCount).fill(baseBg);
+                
+                if (activeIndex >= 0 && activeIndex < labelsCount) {
+                    bgColors[activeIndex] = highlightBg;
+                }
+                return { 
+                    bg: bgColors, 
+                    border: bgColors.map((color, index) => index === activeIndex ? highlightBg.replace('0.7', '1') : baseBg.replace('0.2', '0.5')) 
+                };
+            }
+            
+            function updateChartHighlight(chart, sales) {
+                if (!chart) return;
+                const isModelChart = chart.canvas.id === 'modelCommissionChart';
+                
+                const tiers = isModelChart ? modelCommissionTiers : marketingCommissionTiers;
+                const baseBg = isModelChart ? 'rgba(16, 185, 129, 0.2)' : 'rgba(14, 165, 233, 0.2)';
+                const highlightBg = isModelChart ? 'rgba(5, 150, 105, 0.7)' : 'rgba(3, 105, 161, 0.7)';
+                
+                const newColors = getHighlightColors(sales, tiers, baseBg, highlightBg);
+                chart.data.datasets[0].backgroundColor = newColors.bg;
+                chart.data.datasets[0].borderColor = newColors.border;
+                chart.data.datasets[0].borderWidth = 2;
+                chart.update();
+            }
+
+            function createChart(ctx, label, labels, data, sales, tiers, baseBg, highlightBg) {
+                 const initialColors = getHighlightColors(sales, tiers, baseBg, highlightBg);
+                 return new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: label,
+                            data: data,
+                            backgroundColor: initialColors.bg,
+                            borderColor: initialColors.border,
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: '%' // Đơn vị cố định
+                                },
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    title: (context) => label,
+                                    label: (context) => `${zhLabels.chartYAxis} ${context.raw}%`
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function init() {
+                // Initialise charts
+                const modelCtx = document.getElementById('modelCommissionChart').getContext('2d');
+                modelChart = createChart(modelCtx,
+                    zhLabels.modelChartLabel,
+                    zhLabels.modelTiers,
+                    [0.5, 1], // Data: 0.5% and 1%
+                    parseFloat(modelSalesInput.value),
+                    modelCommissionTiers,
+                    'rgba(16, 185, 129, 0.2)', // Emerald Base
+                    'rgba(5, 150, 105, 0.7)'   // Emerald Highlight
+                );
+                
+                const marketingCtx = document.getElementById('marketingCommissionChart').getContext('2d');
+                marketingChart = createChart(marketingCtx,
+                    zhLabels.marketingChartLabel,
+                    zhLabels.marketingTiers,
+                    [5, 7, 9, 12, 15, 20], // Data: 5% to 20%
+                    parseFloat(marketingSalesInput.value),
+                    marketingCommissionTiers,
+                    'rgba(14, 165, 233, 0.2)', // Sky Base
+                    'rgba(3, 105, 161, 0.7)'   // Sky Highlight
+                );
+                
+                updateModelCalculator();
+                updateMarketingCalculator();
+            }
+            
+            init();
+        });
+    </script>
+</body>
+</html>

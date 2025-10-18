@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="appTitle">Tuyển dụng RS Company - Cơ hội việc làm</title>
+    <title>Tuyển dụng RS Company - Cơ hội việc làm</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- TẤT CẢ CSS, JS và HTML ĐƯỢC GIỮ TRONG MỘT FILE DUY NHẤT theo quy định của hệ thống -->
+    <!-- TẤT CẢ CSS VÀ JS ĐƯỢC GIỮ TRONG MỘT FILE DUY NHẤT -->
     <style>
         body {
             font-family: 'Be Vietnam Pro', sans-serif;
@@ -78,19 +78,19 @@
         
         <header class="text-center mb-8">
              <div class="flex justify-end mb-4">
-                <button class="lang-btn active-lang" data-lang="vi">VI</button>
-                <button class="lang-btn ml-2" data-lang="en">EN</button>
-                <button class="lang-btn ml-2" data-lang="zh">ZH</button>
+                <a href="index.html" class="lang-btn active-lang">VI</a>
+                <a href="index_en.html" class="lang-btn ml-2 border border-gray-300">EN</a>
+                <a href="index_zh.html" class="lang-btn ml-2 border border-gray-300">ZH</a>
             </div>
-            <h1 class="text-4xl md:text-5xl font-bold text-gray-800" data-i18n="headerTitle">RS Company</h1>
-            <p class="text-lg md:text-xl text-gray-500 mt-2" data-i18n="headerSubtitle">Công ty đầu tư tiền điện tử - Tuyển dụng nhân sự tại Mỹ & Châu Âu</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">RS Company</h1>
+            <p class="text-lg md:text-xl text-gray-500 mt-2">Công ty đầu tư tiền điện tử - Tuyển dụng nhân sự tại Mỹ & Châu Âu</p>
         </header>
 
         <nav class="flex justify-center items-center space-x-2 md:space-x-4 mb-8">
-            <button id="btnModel" class="nav-button font-semibold py-3 px-6 rounded-lg shadow-sm active" data-i18n="navModel">
+            <button id="btnModel" class="nav-button font-semibold py-3 px-6 rounded-lg shadow-sm active">
                 👩‍💼 Vị trí Model
             </button>
-            <button id="btnMarketing" class="nav-button font-semibold py-3 px-6 rounded-lg shadow-sm" data-i18n="navMarketing">
+            <button id="btnMarketing" class="nav-button font-semibold py-3 px-6 rounded-lg shadow-sm">
                 📈 Vị trí Marketing
             </button>
         </nav>
@@ -98,43 +98,42 @@
         <main id="contentArea">
             <div id="modelContent">
                 <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
-                    <h2 class="text-3xl font-bold text-center mb-8 text-emerald-600" data-i18n="modelSectionTitle">Thông tin vị trí Model</h2>
-                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto" data-i18n="modelSectionDesc">Vị trí này tập trung vào việc sử dụng hình ảnh cá nhân để xây dựng niềm tin và quảng bá nền tảng. Dưới đây là các yêu cầu chi tiết, mức lương và cơ chế hoa hồng hấp dẫn dành cho bạn.</p>
+                    <h2 class="text-3xl font-bold text-center mb-8 text-emerald-600">Thông tin vị trí Model</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Vị trí này tập trung vào việc sử dụng hình ảnh cá nhân để xây dựng niềm tin và quảng bá nền tảng. Dưới đây là các yêu cầu chi tiết, mức lương và cơ chế hoa hồng hấp dẫn dành cho bạn.</p>
                     
                     <div class="grid md:grid-cols-2 gap-8">
                         <div class="space-y-6">
-                            <h3 class="text-2xl font-semibold border-b-2 border-emerald-500 pb-2" data-i18n="requirementsTitle">Yêu cầu công việc</h3>
+                            <h3 class="text-2xl font-semibold border-b-2 border-emerald-500 pb-2">Yêu cầu công việc</h3>
                             <ul class="space-y-3 text-gray-700">
-                                <!-- Đã tách dấu ':' ra khỏi strong để dễ dịch -->
-                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="reqTime">Thời gian làm việc</strong>: 10 giờ/ngày.</span></li>
-                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="reqImage">Yêu cầu hình ảnh</strong>: Dùng gương mặt thật để gọi video và chụp ảnh.</span></li>
-                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="reqKnowledge">Kiến thức</strong>: Có kiến thức kinh doanh cơ bản.</span></li>
-                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="reqAttitude">Thái độ</strong>: Tốt, linh hoạt và chuyên nghiệp.</span></li>
-                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="reqLanguage">Ngoại ngữ</strong>: Thành thạo tiếng Anh (4 kỹ năng).</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Thời gian làm việc</strong>: 10 giờ/ngày.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Yêu cầu hình ảnh</strong>: Dùng gương mặt thật để gọi video và chụp ảnh.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Kiến thức</strong>: Có kiến thức kinh doanh cơ bản.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Thái độ</strong>: Tốt, linh hoạt và chuyên nghiệp.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Ngoại ngữ</strong>: Thành thạo tiếng Anh (4 kỹ năng).</span></li>
                             </ul>
                         </div>
                         <div class="space-y-6">
-                             <h3 class="text-2xl font-semibold border-b-2 border-emerald-500 pb-2" data-i18n="salaryTitle">Lương & Chế độ</h3>
+                             <h3 class="text-2xl font-semibold border-b-2 border-emerald-500 pb-2">Lương & Chế độ</h3>
                              <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-lg">
-                                 <p class="font-bold text-lg text-emerald-800" data-i18n="salaryBase">Lương cơ bản</p>
-                                 <p class="text-3xl font-bold text-emerald-600">2,000 – 6,000 <span class="text-xl" data-i18n="usdPerMonth">USD/tháng</span></p>
+                                 <p class="font-bold text-lg text-emerald-800">Lương cơ bản</p>
+                                 <p class="text-3xl font-bold text-emerald-600">2,000 – 6,000 <span class="text-xl">USD/tháng</span></p>
                              </div>
                              <div class="bg-gray-50 border border-gray-200 p-4 rounded-lg">
-                                <p class="font-bold text-lg text-gray-800" data-i18n="salaryDaysOff">Nghỉ phép</p>
-                                <p class="text-3xl font-bold text-gray-600">2 <span class="text-xl" data-i18n="daysOffPerMonth">ngày/tháng</span></p>
+                                <p class="font-bold text-lg text-gray-800">Nghỉ phép</p>
+                                <p class="text-3xl font-bold text-gray-600">2 <span class="text-xl">ngày/tháng</span></p>
                              </div>
                         </div>
                     </div>
 
                     <div class="mt-12">
-                        <h3 class="text-2xl font-semibold text-center mb-2" data-i18n="commissionEstimateTitle">Ước tính hoa hồng</h3>
-                        <p class="text-center text-gray-600 mb-6" data-i18n="commissionEstimateDesc">Sử dụng thanh trượt để xem thu nhập tiềm năng của bạn.</p>
+                        <h3 class="text-2xl font-semibold text-center mb-2">Ước tính hoa hồng</h3>
+                        <p class="text-center text-gray-600 mb-6">Sử dụng thanh trượt để xem thu nhập tiềm năng của bạn.</p>
                         <div class="max-w-xl mx-auto bg-gray-50 p-6 rounded-lg border">
-                            <label for="modelSalesInput" class="block font-semibold mb-2" data-i18n="salesLabel">Doanh số (USD)</label>
+                            <label for="modelSalesInput" class="block font-semibold mb-2">Doanh số (USD)</label>
                             <input type="number" id="modelSalesInput" min="0" max="200000" step="1000" class="w-full p-2 border rounded-md mb-4" value="50000">
                             <input type="range" id="modelSales" min="0" max="200000" step="1000" value="50000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
                             <div class="text-center mt-4">
-                                <p class="text-lg" data-i18n="commissionResultLabel">Hoa hồng ước tính:</p>
+                                <p class="text-lg">Hoa hồng ước tính:</p>
                                 <p id="modelCommissionResult" class="text-3xl font-bold text-emerald-600">$250.00</p>
                             </div>
                         </div>
@@ -147,45 +146,45 @@
 
             <div id="marketingContent" class="hidden">
                 <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
-                    <h2 class="text-3xl font-bold text-center mb-8 text-sky-600" data-i18n="marketingSectionTitle">Thông tin vị trí Marketing</h2>
-                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto" data-i18n="marketingSectionDesc">Vị trí này đòi hỏi kỹ năng giao tiếp và xây dựng mối quan hệ để tìm kiếm và phát triển khách hàng tiềm năng. Khám phá các yêu cầu, phúc lợi và cơ cấu hoa hồng đột phá.</p>
+                    <h2 class="text-3xl font-bold text-center mb-8 text-sky-600">Thông tin vị trí Marketing</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Vị trí này đòi hỏi kỹ năng giao tiếp và xây dựng mối quan hệ để tìm kiếm và phát triển khách hàng tiềm năng. Khám phá các yêu cầu, phúc lợi và cơ cấu hoa hồng đột phá.</p>
                     
                     <div class="grid md:grid-cols-2 gap-8">
                         <div class="space-y-6">
-                            <h3 class="text-2xl font-semibold border-b-2 border-sky-500 pb-2" data-i18n="requirementsTitle">Yêu cầu công việc</h3>
+                            <h3 class="text-2xl font-semibold border-b-2 border-sky-500 pb-2">Yêu cầu công việc</h3>
                             <ul class="space-y-3 text-gray-700">
-                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="reqTime">Thời gian làm việc</strong>: 12 giờ/ngày.</span></li>
-                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="reqContract">Hợp đồng</strong>: Ký hợp đồng 12 tháng (Bắt buộc).</span></li>
-                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="reqClientSearch">Tìm kiếm khách hàng</strong>: Kết bạn qua app hẹn hò (15–20 người/ngày).</span></li>
-                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="reqClientDevelop">Phát triển khách hàng</strong>: Lọc & phát triển khách hàng tiềm năng.</span></li>
-                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="reqCommunication">Giao tiếp</strong>: Linh hoạt, tạo dựng niềm tin.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Thời gian làm việc</strong>: 12 giờ/ngày.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Hợp đồng</strong>: Ký hợp đồng 12 tháng (Bắt buộc).</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Tìm kiếm khách hàng</strong>: Kết bạn qua app hẹn hò (15–20 người/ngày).</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Phát triển khách hàng</strong>: Lọc & phát triển khách hàng tiềm năng.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Giao tiếp</strong>: Linh hoạt, tạo dựng niềm tin.</span></li>
                             </ul>
                         </div>
                         <div class="space-y-6">
-                            <h3 class="text-2xl font-semibold border-b-2 border-sky-500 pb-2" data-i18n="marketingBenefitsTitle">Lương & Phúc lợi</h3>
+                            <h3 class="text-2xl font-semibold border-b-2 border-sky-500 pb-2">Lương & Phúc lợi</h3>
                             <div class="bg-sky-50 border border-sky-200 p-4 rounded-lg mb-4">
-                                <p class="font-bold text-lg text-sky-800" data-i18n="salaryBase">Lương cơ bản</p>
-                                <p class="text-3xl font-bold text-sky-600">1,200 <span class="text-xl" data-i18n="usdPerMonth">USD/tháng</span></p>
+                                <p class="font-bold text-lg text-sky-800">Lương cơ bản</p>
+                                <p class="text-3xl font-bold text-sky-600">1,200 <span class="text-xl">USD/tháng</span></p>
                             </div>
                             <ul class="space-y-3 text-gray-700">
-                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="benSupport">Hỗ trợ toàn diện</strong>: Vé máy bay, visa, ăn ở (khách sạn + khu ăn uống).</span></li>
-                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="benBirthday">Thưởng sinh nhật</strong>: 700 RMB.</span></li>
-                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="benDiligence">Phụ cấp chuyên cần</strong>: 500 RMB nếu không nghỉ.</span></li>
-                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="benPerformance">Thưởng hiệu suất</strong>: iPhone nếu đạt doanh số 100K USD.</span></li>
-                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold" data-i18n="benOther">Thưởng khác</strong>: Thưởng nạp tiền mới.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Hỗ trợ toàn diện</strong>: Vé máy bay, visa, ăn ở (khách sạn + khu ăn uống).</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Thưởng sinh nhật</strong>: 700 RMB.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Phụ cấp chuyên cần</strong>: 500 RMB nếu không nghỉ.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Thưởng hiệu suất</strong>: iPhone nếu đạt doanh số 100K USD.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Thưởng khác</strong>: Thưởng nạp tiền mới.</span></li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="mt-12">
-                        <h3 class="text-2xl font-semibold text-center mb-2" data-i18n="commissionEstimateTitle">Ước tính hoa hồng</h3>
-                        <p class="text-center text-gray-600 mb-6" data-i18n="commissionEstimateDesc">Sử dụng thanh trượt để xem thu nhập tiềm năng của bạn.</p>
+                        <h3 class="text-2xl font-semibold text-center mb-2">Ước tính hoa hồng</h3>
+                        <p class="text-center text-gray-600 mb-6">Sử dụng thanh trượt để xem thu nhập tiềm năng của bạn.</p>
                         <div class="max-w-xl mx-auto bg-gray-50 p-6 rounded-lg border">
-                            <label for="marketingSalesInput" class="block font-semibold mb-2" data-i18n="salesLabel">Doanh số (USD)</label>
+                            <label for="marketingSalesInput" class="block font-semibold mb-2">Doanh số (USD)</label>
                             <input type="number" id="marketingSalesInput" min="0" max="300000" step="1000" class="w-full p-2 border rounded-md mb-4" value="75000">
                             <input type="range" id="marketingSales" min="0" max="300000" step="1000" value="75000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
                             <div class="text-center mt-4">
-                                <p class="text-lg" data-i18n="commissionResultLabel">Hoa hồng ước tính:</p>
+                                <p class="text-lg">Hoa hồng ước tính:</p>
                                 <p id="marketingCommissionResult" class="text-3xl font-bold text-sky-600">$9,000.00</p>
                             </div>
                         </div>
@@ -197,12 +196,11 @@
             </div>
 
              <section class="mt-12 bg-gray-800 text-white p-6 md:p-8 rounded-2xl shadow-lg">
-                <h2 class="text-3xl font-bold text-center mb-6" data-i18n="generalTermsTitle">⚠️ Điều kiện và ràng buộc chung</h2>
+                <h2 class="text-3xl font-bold text-center mb-6">⚠️ Điều kiện và ràng buộc chung</h2>
                 <div class="max-w-3xl mx-auto space-y-4 text-gray-300">
-                    <!-- Đã tách dấu ':' ra khỏi strong để dễ dịch -->
-                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white" data-i18n="termBreach">Vi phạm hợp đồng</strong>: Nếu không làm việc đủ 12 tháng, nhân viên phải hoàn trả toàn bộ chi phí vé máy bay và visa.</span></p>
-                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white" data-i18n="termPerformance">Yêu cầu hiệu suất</strong>: Không có doanh số trong 2 tháng liên tiếp có thể dẫn đến việc bị trừ lương.</span></p>
-                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white" data-i18n="termCompliance">Tuân thủ quy trình</strong>: Phải tuân thủ nghiêm ngặt mọi quy trình làm việc do người quản lý (leader) đưa ra.</span></p>
+                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white">Vi phạm hợp đồng</strong>: Nếu không làm việc đủ 12 tháng, nhân viên phải hoàn trả toàn bộ chi phí vé máy bay và visa.</span></p>
+                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white">Yêu cầu hiệu suất</strong>: Không có doanh số trong 2 tháng liên tiếp có thể dẫn đến việc bị trừ lương.</span></p>
+                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white">Tuân thủ quy trình</strong>: Phải tuân thủ nghiêm ngặt mọi quy trình làm việc do người quản lý (leader) đưa ra.</span></p>
                 </div>
             </section>
         </main>
@@ -210,162 +208,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const translations = {
-                vi: {
-                    appTitle: 'Tuyển dụng RS Company - Cơ hội việc làm',
-                    headerTitle: 'RS Company',
-                    headerSubtitle: 'Công ty đầu tư tiền điện tử - Tuyển dụng nhân sự tại Mỹ & Châu Âu',
-                    navModel: '👩‍💼 Vị trí Model',
-                    navMarketing: '📈 Vị trí Marketing',
-                    modelSectionTitle: 'Thông tin vị trí Model',
-                    modelSectionDesc: 'Vị trí này tập trung vào việc sử dụng hình ảnh cá nhân để xây dựng niềm tin và quảng bá nền tảng. Dưới đây là các yêu cầu chi tiết, mức lương và cơ chế hoa hồng hấp dẫn dành cho bạn.',
-                    requirementsTitle: 'Yêu cầu công việc',
-                    reqTime: 'Thời gian làm việc',
-                    reqImage: 'Yêu cầu hình ảnh',
-                    reqKnowledge: 'Kiến thức',
-                    reqAttitude: 'Thái độ',
-                    reqLanguage: 'Ngoại ngữ',
-                    salaryTitle: 'Lương & Chế độ',
-                    salaryBase: 'Lương cơ bản',
-                    salaryDaysOff: 'Nghỉ phép',
-                    usdPerMonth: 'USD/tháng',
-                    daysOffPerMonth: 'ngày/tháng',
-                    commissionEstimateTitle: 'Ước tính hoa hồng',
-                    commissionEstimateDesc: 'Sử dụng thanh trượt để xem thu nhập tiềm năng của bạn.',
-                    salesLabel: 'Doanh số (USD)',
-                    commissionResultLabel: 'Hoa hồng ước tính:',
-                    marketingSectionTitle: 'Thông tin vị trí Marketing',
-                    marketingSectionDesc: 'Vị trí này đòi hỏi kỹ năng giao tiếp và xây dựng mối quan hệ để tìm kiếm và phát triển khách hàng tiềm năng. Khám phá các yêu cầu, phúc lợi và cơ cấu hoa hồng đột phá.',
-                    marketingBenefitsTitle: 'Lương & Phúc lợi',
-                    reqContract: 'Hợp đồng',
-                    reqClientSearch: 'Tìm kiếm khách hàng',
-                    reqClientDevelop: 'Phát triển khách hàng',
-                    reqCommunication: 'Giao tiếp',
-                    benSupport: 'Hỗ trợ toàn diện',
-                    benBirthday: 'Thưởng sinh nhật',
-                    benDiligence: 'Phụ cấp chuyên cần',
-                    benPerformance: 'Thưởng hiệu suất',
-                    benOther: 'Thưởng khác',
-                    generalTermsTitle: '⚠️ Điều kiện và ràng buộc chung',
-                    termBreach: 'Vi phạm hợp đồng',
-                    termPerformance: 'Yêu cầu hiệu suất',
-                    termCompliance: 'Tuân thủ quy trình',
-                    chartModelLabel: 'Tỷ lệ Hoa hồng Model (%)',
-                    chartMarketingLabel: 'Tỷ lệ Hoa hồng Marketing (%)',
-                    chartModelTier1: 'Dưới 100K USD',
-                    chartModelTier2: 'Từ 100K USD',
-                    chartMarketingTier1: '0-10K USD',
-                    chartMarketingTier2: '10-20K USD',
-                    chartMarketingTier3: '20-50K USD',
-                    chartMarketingTier4: '50-150K USD',
-                    chartMarketingTier5: '150-250K USD',
-                    chartMarketingTier6: '>250K USD',
-                    chartYAxis: 'Hoa hồng:',
-                },
-                en: {
-                    appTitle: 'RS Company Recruitment - Career Opportunities',
-                    headerTitle: 'RS Company',
-                    headerSubtitle: 'Cryptocurrency Investment Company - Recruitment in the US & Europe',
-                    navModel: '👩‍💼 Model Position',
-                    navMarketing: '📈 Marketing Position',
-                    modelSectionTitle: 'Model Position Information',
-                    modelSectionDesc: 'This role focuses on using personal image to build trust and promote the platform. Below are the detailed requirements, salary, and attractive commission structure.',
-                    requirementsTitle: 'Job Requirements',
-                    reqTime: 'Working hours',
-                    reqImage: 'Image requirements',
-                    reqKnowledge: 'Knowledge',
-                    reqAttitude: 'Attitude',
-                    reqLanguage: 'Foreign language',
-                    salaryTitle: 'Salary & Benefits',
-                    salaryBase: 'Base Salary',
-                    salaryDaysOff: 'Days Off',
-                    usdPerMonth: 'USD/month',
-                    daysOffPerMonth: 'days/month',
-                    commissionEstimateTitle: 'Commission Estimate',
-                    commissionEstimateDesc: 'Use the slider to view your potential earnings.',
-                    salesLabel: 'Sales (USD)',
-                    commissionResultLabel: 'Estimated Commission:',
-                    marketingSectionTitle: 'Marketing Position Information',
-                    marketingSectionDesc: 'This role requires communication skills and relationship building to find and develop potential clients. Discover the requirements, benefits, and innovative commission structure.',
-                    marketingBenefitsTitle: 'Salary & Benefits',
-                    reqContract: 'Contract',
-                    reqClientSearch: 'Client search',
-                    reqClientDevelop: 'Client development',
-                    reqCommunication: 'Communication',
-                    benSupport: 'Comprehensive support',
-                    benBirthday: 'Birthday bonus',
-                    benDiligence: 'Diligence allowance',
-                    benPerformance: 'Performance bonus',
-                    benOther: 'Other bonuses',
-                    generalTermsTitle: '⚠️ General Terms and Constraints',
-                    termBreach: 'Contract breach',
-                    termPerformance: 'Performance requirements',
-                    termCompliance: 'Process compliance',
-                    chartModelLabel: 'Model Commission Rate (%)',
-                    chartMarketingLabel: 'Marketing Commission Rate (%)',
-                    chartModelTier1: 'Under 100K USD',
-                    chartModelTier2: 'From 100K USD',
-                    chartMarketingTier1: '0-10K USD',
-                    chartMarketingTier2: '10-20K USD',
-                    chartMarketingTier3: '20-50K USD',
-                    chartMarketingTier4: '50-150K USD',
-                    chartMarketingTier5: '150-250K USD',
-                    chartMarketingTier6: '>250K USD',
-                    chartYAxis: 'Commission:',
-                },
-                zh: {
-                    appTitle: 'RS 公司招聘 - 职业机会',
-                    headerTitle: 'RS 公司',
-                    headerSubtitle: '加密货币投资公司 - 招聘美国和欧洲员工',
-                    navModel: '👩‍💼 模特职位',
-                    navMarketing: '📈 营销职位',
-                    modelSectionTitle: '模特职位信息',
-                    modelSectionDesc: '该职位侧重于利用个人形象建立信任并推广平台。以下是详细要求、薪资和诱人的佣金结构。',
-                    requirementsTitle: '工作要求',
-                    reqTime: '工作时间',
-                    reqImage: '形象要求',
-                    reqKnowledge: '知识',
-                    reqAttitude: '态度',
-                    reqLanguage: '外语',
-                    salaryTitle: '薪资与福利',
-                    salaryBase: '基本工资',
-                    salaryDaysOff: '休假',
-                    usdPerMonth: '美元/月',
-                    daysOffPerMonth: '天/月',
-                    commissionEstimateTitle: '佣金估算',
-                    commissionEstimateDesc: '使用滑块查看您的潜在收入。',
-                    salesLabel: '销售额 (USD)',
-                    commissionResultLabel: '预计佣金:',
-                    marketingSectionTitle: '营销职位信息',
-                    marketingSectionDesc: '该职位需要沟通和人际交往能力来寻找和发展潜在客户。探索要求、福利和创新的佣金结构。',
-                    marketingBenefitsTitle: '薪资与福利',
-                    reqContract: '合同',
-                    reqClientSearch: '客户搜索',
-                    reqClientDevelop: '客户发展',
-                    reqCommunication: '沟通',
-                    benSupport: '全面支持',
-                    benBirthday: '生日奖金',
-                    benDiligence: '勤奋津贴',
-                    benPerformance: '绩效奖金',
-                    benOther: '其他奖金',
-                    generalTermsTitle: '⚠️ 一般条款和约束',
-                    termBreach: '违约',
-                    termPerformance: '绩效要求',
-                    termCompliance: '流程合规',
-                    chartModelLabel: '模特佣金比率 (%)',
-                    chartMarketingLabel: '营销佣金比率 (%)',
-                    chartModelTier1: '低于 10 万美元',
-                    chartModelTier2: '10 万美元起',
-                    chartMarketingTier1: '0-1 万美元',
-                    chartMarketingTier2: '1-2 万美元',
-                    chartMarketingTier3: '2-5 万美元',
-                    chartMarketingTier4: '5-15 万美元',
-                    chartMarketingTier5: '15-25 万美元',
-                    chartMarketingTier6: '>25 万美元',
-                    chartYAxis: '佣金:',
-                }
-            };
-
             const btnModel = document.getElementById('btnModel');
             const btnMarketing = document.getElementById('btnMarketing');
             const modelContent = document.getElementById('modelContent');
@@ -379,13 +221,20 @@
             const marketingSalesInput = document.getElementById('marketingSalesInput');
             const marketingCommissionResult = document.getElementById('marketingCommissionResult');
 
-            const langButtons = document.querySelectorAll('.lang-btn');
-            let currentLang = 'vi';
-            
             const formatter = new Intl.NumberFormat('en-US', {
                 style: 'currency',
                 currency: 'USD',
             });
+            
+            // Labels and data are fixed in Vietnamese for this file
+            const viLabels = {
+                modelTiers: ['Dưới 100K USD', 'Từ 100K USD'],
+                marketingTiers: ['0-10K USD', '10-20K USD', '20-50K USD', '50-150K USD', '150-250K USD', '>250K USD'],
+                modelChartLabel: 'Tỷ lệ Hoa hồng Model (%)',
+                marketingChartLabel: 'Tỷ lệ Hoa hồng Marketing (%)',
+                chartYAxis: 'Hoa hồng:',
+            };
+
 
             // Commission Tier Data (Rates are fixed percentages/100)
             const modelCommissionTiers = [
@@ -404,68 +253,13 @@
 
             let modelChart, marketingChart;
             
-            function updateText(lang) {
-                document.querySelectorAll('[data-i18n]').forEach(el => {
-                    const key = el.getAttribute('data-i18n');
-                    if (translations[lang] && translations[lang][key]) {
-                        const newText = translations[lang][key];
-
-                        if (el.tagName === 'TITLE') {
-                            document.title = newText;
-                        } else if (el.tagName === 'STRONG') {
-                            // Update the strong tag content, which is the dynamic label part
-                            el.textContent = newText;
-                        } else {
-                            // Update all other elements
-                            el.textContent = newText;
-                        }
-                    }
-                });
-
-                // Update chart labels and options
-                if (modelChart) {
-                    modelChart.data.labels = [translations[lang]['chartModelTier1'], translations[lang]['chartModelTier2']];
-                    modelChart.data.datasets[0].label = translations[lang]['chartModelLabel'];
-                    modelChart.options.plugins.tooltip.callbacks.title = (context) => translations[lang]['chartModelLabel'];
-                    modelChart.options.plugins.tooltip.callbacks.label = (context) => `${translations[lang]['chartYAxis']} ${context.raw}%`;
-                    modelChart.update();
-                }
-
-                if (marketingChart) {
-                    marketingChart.data.labels = [translations[lang]['chartMarketingTier1'], translations[lang]['chartMarketingTier2'], translations[lang]['chartMarketingTier3'], translations[lang]['chartMarketingTier4'], translations[lang]['chartMarketingTier5'], translations[lang]['chartMarketingTier6']];
-                    marketingChart.data.datasets[0].label = translations[lang]['chartMarketingLabel'];
-                    marketingChart.options.plugins.tooltip.callbacks.title = (context) => translations[lang]['chartMarketingLabel'];
-                    marketingChart.options.plugins.tooltip.callbacks.label = (context) => `${translations[lang]['chartYAxis']} ${context.raw}%`;
-                    marketingChart.update();
-                }
-            }
-
-            function setLanguage(lang) {
-                currentLang = lang;
-                langButtons.forEach(btn => {
-                    btn.classList.remove('active-lang');
-                    if (btn.getAttribute('data-lang') === lang) {
-                        btn.classList.add('active-lang');
-                    }
-                });
-                updateText(lang);
-            }
-
-            langButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    setLanguage(btn.getAttribute('data-lang'));
-                });
-            });
-
             function calculateCommission(sales, tiers) {
-                // Find the first tier where sales is less than the limit, or use the last tier
                 const tier = tiers.find(t => sales < t.limit);
                 return sales * (tier ? tier.rate : tiers[tiers.length - 1].rate);
             }
             
             function updateModelCalculator() {
                 const sales = parseFloat(modelSalesInput.value) || 0;
-                // Clamp input value to range limits
                 const clampedSales = Math.min(Math.max(sales, 0), 200000);
                 if (sales !== clampedSales) modelSalesInput.value = clampedSales;
 
@@ -478,7 +272,6 @@
             
             function updateMarketingCalculator() {
                 const sales = parseFloat(marketingSalesInput.value) || 0;
-                // Clamp input value to range limits
                 const clampedSales = Math.min(Math.max(sales, 0), 300000);
                 if (sales !== clampedSales) marketingSalesInput.value = clampedSales;
 
@@ -517,7 +310,6 @@
             
             function getHighlightColors(sales, tiers, baseBg, highlightBg) {
                 let activeIndex = tiers.findIndex(t => sales < t.limit);
-                // If the loop finishes without finding a match, the active index should be the last one
                 if (activeIndex === -1) {
                     activeIndex = tiers.length - 1;
                 }
@@ -528,16 +320,15 @@
                 if (activeIndex >= 0 && activeIndex < labelsCount) {
                     bgColors[activeIndex] = highlightBg;
                 }
-                // Return colors with a darker border for the highlighted bar
                 return { 
                     bg: bgColors, 
-                    border: bgColors.map((color, index) => index === activeIndex ? highlightBg.replace('0.5', '1') : baseBg.replace('0.2', '0.5')) 
+                    border: bgColors.map((color, index) => index === activeIndex ? highlightBg.replace('0.7', '1') : baseBg.replace('0.2', '0.5')) 
                 };
             }
             
             function updateChartHighlight(chart, sales) {
                 if (!chart) return;
-                const isModelChart = chart.data.datasets[0].label.includes('Model') || chart.data.datasets[0].label.includes('模特');
+                const isModelChart = chart.canvas.id === 'modelCommissionChart';
                 
                 const tiers = isModelChart ? modelCommissionTiers : marketingCommissionTiers;
                 const baseBg = isModelChart ? 'rgba(16, 185, 129, 0.2)' : 'rgba(14, 165, 233, 0.2)';
@@ -572,7 +363,7 @@
                                 beginAtZero: true,
                                 title: {
                                     display: true,
-                                    text: '%' // Fixed unit for Y-axis
+                                    text: '%' // Đơn vị cố định
                                 },
                                 ticks: {
                                     callback: function(value) {
@@ -582,13 +373,11 @@
                             }
                         },
                         plugins: {
-                            legend: {
-                                display: false
-                            },
+                            legend: { display: false },
                             tooltip: {
                                 callbacks: {
-                                    title: (context) => translations[currentLang][context[0].dataset.label.includes('Model') ? 'chartModelLabel' : 'chartMarketingLabel'],
-                                    label: (context) => `${translations[currentLang]['chartYAxis']} ${context.raw}%`
+                                    title: (context) => label,
+                                    label: (context) => `${viLabels.chartYAxis} ${context.raw}%`
                                 }
                             }
                         }
@@ -597,11 +386,11 @@
             }
 
             function init() {
-                // Initialise charts with current 'vi' translations
+                // Initialise charts
                 const modelCtx = document.getElementById('modelCommissionChart').getContext('2d');
                 modelChart = createChart(modelCtx,
-                    translations['vi']['chartModelLabel'],
-                    [translations['vi']['chartModelTier1'], translations['vi']['chartModelTier2']],
+                    viLabels.modelChartLabel,
+                    viLabels.modelTiers,
                     [0.5, 1], // Data: 0.5% and 1%
                     parseFloat(modelSalesInput.value),
                     modelCommissionTiers,
@@ -611,8 +400,8 @@
                 
                 const marketingCtx = document.getElementById('marketingCommissionChart').getContext('2d');
                 marketingChart = createChart(marketingCtx,
-                    translations['vi']['chartMarketingLabel'],
-                    [translations['vi']['chartMarketingTier1'], translations['vi']['chartMarketingTier2'], translations['vi']['chartMarketingTier3'], translations['vi']['chartMarketingTier4'], translations['vi']['chartMarketingTier5'], translations['vi']['chartMarketingTier6']],
+                    viLabels.marketingChartLabel,
+                    viLabels.marketingTiers,
                     [5, 7, 9, 12, 15, 20], // Data: 5% to 20%
                     parseFloat(marketingSalesInput.value),
                     marketingCommissionTiers,
@@ -622,7 +411,6 @@
                 
                 updateModelCalculator();
                 updateMarketingCalculator();
-                setLanguage('vi'); // Initialize text to Vietnamese and update charts
             }
             
             init();

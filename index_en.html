@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS Company Recruitment - Career Opportunities</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- ALL CSS AND JS ARE KEPT IN A SINGLE FILE -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+        }
+        .nav-button.active {
+            background-color: #10B981;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .nav-button:not(.active) {
+            background-color: white;
+            color: #374151;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #10B981;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        input[type=range]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #10B981;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        .lang-btn {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            border: 1px solid transparent;
+            transition: background-color 0.2s;
+        }
+        .lang-btn.active-lang {
+            background-color: #d1fae5;
+            border-color: #10b981;
+            color: #059669;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        
+        <header class="text-center mb-8">
+             <div class="flex justify-end mb-4">
+                <a href="index.html" class="lang-btn border border-gray-300">VI</a>
+                <a href="index_en.html" class="lang-btn ml-2 active-lang">EN</a>
+                <a href="index_zh.html" class="lang-btn ml-2 border border-gray-300">ZH</a>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">RS Company</h1>
+            <p class="text-lg md:text-xl text-gray-500 mt-2">Cryptocurrency Investment Company - Recruitment in the US & Europe</p>
+        </header>
+
+        <nav class="flex justify-center items-center space-x-2 md:space-x-4 mb-8">
+            <button id="btnModel" class="nav-button font-semibold py-3 px-6 rounded-lg shadow-sm active">
+                👩‍💼 Model Position
+            </button>
+            <button id="btnMarketing" class="nav-button font-semibold py-3 px-6 rounded-lg shadow-sm">
+                📈 Marketing Position
+            </button>
+        </nav>
+
+        <main id="contentArea">
+            <div id="modelContent">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-emerald-600">Model Position Information</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">This role focuses on using personal image to build trust and promote the platform. Below are the detailed requirements, salary, and attractive commission structure.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-semibold border-b-2 border-emerald-500 pb-2">Job Requirements</h3>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Working hours</strong>: 10 hours/day.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Image requirements</strong>: Use real face for video calls and photos.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Knowledge</strong>: Basic business knowledge required.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Attitude</strong>: Good, flexible, and professional.</span></li>
+                                <li class="flex items-start"><span class="text-emerald-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Foreign language</strong>: Fluent in English (4 skills).</span></li>
+                            </ul>
+                        </div>
+                        <div class="space-y-6">
+                             <h3 class="text-2xl font-semibold border-b-2 border-emerald-500 pb-2">Salary & Benefits</h3>
+                             <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-lg">
+                                 <p class="font-bold text-lg text-emerald-800">Base Salary</p>
+                                 <p class="text-3xl font-bold text-emerald-600">2,000 – 6,000 <span class="text-xl">USD/month</span></p>
+                             </div>
+                             <div class="bg-gray-50 border border-gray-200 p-4 rounded-lg">
+                                <p class="font-bold text-lg text-gray-800">Days Off</p>
+                                <p class="text-3xl font-bold text-gray-600">2 <span class="text-xl">days/month</span></p>
+                             </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-semibold text-center mb-2">Commission Estimate</h3>
+                        <p class="text-center text-gray-600 mb-6">Use the slider to view your potential earnings.</p>
+                        <div class="max-w-xl mx-auto bg-gray-50 p-6 rounded-lg border">
+                            <label for="modelSalesInput" class="block font-semibold mb-2">Sales (USD)</label>
+                            <input type="number" id="modelSalesInput" min="0" max="200000" step="1000" class="w-full p-2 border rounded-md mb-4" value="50000">
+                            <input type="range" id="modelSales" min="0" max="200000" step="1000" value="50000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="text-center mt-4">
+                                <p class="text-lg">Estimated Commission:</p>
+                                <p id="modelCommissionResult" class="text-3xl font-bold text-emerald-600">$250.00</p>
+                            </div>
+                        </div>
+                        <div class="chart-container mt-8">
+                            <canvas id="modelCommissionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="marketingContent" class="hidden">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-sky-600">Marketing Position Information</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">This role requires communication skills and relationship building to find and develop potential clients. Discover the requirements, benefits, and innovative commission structure.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-semibold border-b-2 border-sky-500 pb-2">Job Requirements</h3>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Working hours</strong>: 12 hours/day.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Contract</strong>: Sign a 12-month contract (Mandatory).</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Client search</strong>: Use dating apps to connect (15–20 people/day).</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Client development</strong>: Filter and develop potential clients.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Communication</strong>: Flexible, establish trust.</span></li>
+                            </ul>
+                        </div>
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-semibold border-b-2 border-sky-500 pb-2">Salary & Benefits</h3>
+                            <div class="bg-sky-50 border border-sky-200 p-4 rounded-lg mb-4">
+                                <p class="font-bold text-lg text-sky-800">Base Salary</p>
+                                <p class="text-3xl font-bold text-sky-600">1,200 <span class="text-xl">USD/month</span></p>
+                            </div>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Comprehensive support</strong>: Flight tickets, visa, accommodation (hotel + dining area).</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Birthday bonus</strong>: 700 RMB.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Diligence allowance</strong>: 500 RMB if no days off.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Performance bonus</strong>: iPhone if sales reach 100K USD.</span></li>
+                                <li class="flex items-start"><span class="text-sky-500 mr-3 mt-1">✓</span> <span><strong class="font-semibold">Other bonuses</strong>: New deposit bonus.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-semibold text-center mb-2">Commission Estimate</h3>
+                        <p class="text-center text-gray-600 mb-6">Use the slider to view your potential earnings.</p>
+                        <div class="max-w-xl mx-auto bg-gray-50 p-6 rounded-lg border">
+                            <label for="marketingSalesInput" class="block font-semibold mb-2">Sales (USD)</label>
+                            <input type="number" id="marketingSalesInput" min="0" max="300000" step="1000" class="w-full p-2 border rounded-md mb-4" value="75000">
+                            <input type="range" id="marketingSales" min="0" max="300000" step="1000" value="75000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="text-center mt-4">
+                                <p class="text-lg">Estimated Commission:</p>
+                                <p id="marketingCommissionResult" class="text-3xl font-bold text-sky-600">$9,000.00</p>
+                            </div>
+                        </div>
+                        <div class="chart-container mt-8">
+                            <canvas id="marketingCommissionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <section class="mt-12 bg-gray-800 text-white p-6 md:p-8 rounded-2xl shadow-lg">
+                <h2 class="text-3xl font-bold text-center mb-6">⚠️ General Terms and Constraints</h2>
+                <div class="max-w-3xl mx-auto space-y-4 text-gray-300">
+                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white">Contract breach</strong>: If the employee does not work for 12 months, they must reimburse the full cost of flight tickets and visa.</span></p>
+                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white">Performance requirements</strong>: No sales for 2 consecutive months may result in a salary reduction.</span></p>
+                    <p class="flex items-start"><span class="text-yellow-400 mr-3 mt-1">!</span> <span><strong class="font-semibold text-white">Process compliance</strong>: Must strictly adhere to all work processes given by the manager (leader).</span></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnModel = document.getElementById('btnModel');
+            const btnMarketing = document.getElementById('btnMarketing');
+            const modelContent = document.getElementById('modelContent');
+            const marketingContent = document.getElementById('marketingContent');
+
+            const modelSalesSlider = document.getElementById('modelSales');
+            const modelSalesInput = document.getElementById('modelSalesInput');
+            const modelCommissionResult = document.getElementById('modelCommissionResult');
+            
+            const marketingSalesSlider = document.getElementById('marketingSales');
+            const marketingSalesInput = document.getElementById('marketingSalesInput');
+            const marketingCommissionResult = document.getElementById('marketingCommissionResult');
+
+            const formatter = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+            });
+            
+            // Labels and data are fixed in English for this file
+            const enLabels = {
+                modelTiers: ['Under 100K USD', 'From 100K USD'],
+                marketingTiers: ['0-10K USD', '10-20K USD', '20-50K USD', '50-150K USD', '150-250K USD', '>250K USD'],
+                modelChartLabel: 'Model Commission Rate (%)',
+                marketingChartLabel: 'Marketing Commission Rate (%)',
+                chartYAxis: 'Commission:',
+            };
+
+
+            // Commission Tier Data (Rates are fixed percentages/100)
+            const modelCommissionTiers = [
+                { limit: 100000, rate: 0.005 }, // 0.5%
+                { limit: Infinity, rate: 0.01 }  // 1%
+            ];
+
+            const marketingCommissionTiers = [
+                { limit: 10000, rate: 0.05 },  // 5%
+                { limit: 20000, rate: 0.07 },  // 7%
+                { limit: 50000, rate: 0.09 },  // 9%
+                { limit: 150000, rate: 0.12 }, // 12%
+                { limit: 250000, rate: 0.15 }, // 15%
+                { limit: Infinity, rate: 0.20 } // 20%
+            ];
+
+            let modelChart, marketingChart;
+            
+            function calculateCommission(sales, tiers) {
+                const tier = tiers.find(t => sales < t.limit);
+                return sales * (tier ? tier.rate : tiers[tiers.length - 1].rate);
+            }
+            
+            function updateModelCalculator() {
+                const sales = parseFloat(modelSalesInput.value) || 0;
+                const clampedSales = Math.min(Math.max(sales, 0), 200000);
+                if (sales !== clampedSales) modelSalesInput.value = clampedSales;
+
+                if (modelSalesSlider.value !== String(clampedSales)) modelSalesSlider.value = clampedSales;
+
+                const commission = calculateCommission(clampedSales, modelCommissionTiers);
+                modelCommissionResult.textContent = formatter.format(commission);
+                updateChartHighlight(modelChart, clampedSales);
+            }
+            
+            function updateMarketingCalculator() {
+                const sales = parseFloat(marketingSalesInput.value) || 0;
+                const clampedSales = Math.min(Math.max(sales, 0), 300000);
+                if (sales !== clampedSales) marketingSalesInput.value = clampedSales;
+
+                if (marketingSalesSlider.value !== String(clampedSales)) marketingSalesSlider.value = clampedSales;
+                
+                const commission = calculateCommission(clampedSales, marketingCommissionTiers);
+                marketingCommissionResult.textContent = formatter.format(commission);
+                updateChartHighlight(marketingChart, clampedSales);
+            }
+
+            modelSalesSlider.addEventListener('input', (e) => {
+                modelSalesInput.value = e.target.value;
+                updateModelCalculator();
+            });
+            modelSalesInput.addEventListener('input', updateModelCalculator);
+            
+            marketingSalesSlider.addEventListener('input', (e) => {
+                marketingSalesInput.value = e.target.value;
+                updateMarketingCalculator();
+            });
+            marketingSalesInput.addEventListener('input', updateMarketingCalculator);
+
+            btnModel.addEventListener('click', () => {
+                modelContent.classList.remove('hidden');
+                marketingContent.classList.add('hidden');
+                btnModel.classList.add('active');
+                btnMarketing.classList.remove('active');
+            });
+
+            btnMarketing.addEventListener('click', () => {
+                modelContent.classList.add('hidden');
+                marketingContent.classList.remove('hidden');
+                btnModel.classList.remove('active');
+                btnMarketing.classList.add('active');
+            });
+            
+            function getHighlightColors(sales, tiers, baseBg, highlightBg) {
+                let activeIndex = tiers.findIndex(t => sales < t.limit);
+                if (activeIndex === -1) {
+                    activeIndex = tiers.length - 1;
+                }
+
+                const labelsCount = tiers.length;
+                const bgColors = Array(labelsCount).fill(baseBg);
+                
+                if (activeIndex >= 0 && activeIndex < labelsCount) {
+                    bgColors[activeIndex] = highlightBg;
+                }
+                return { 
+                    bg: bgColors, 
+                    border: bgColors.map((color, index) => index === activeIndex ? highlightBg.replace('0.7', '1') : baseBg.replace('0.2', '0.5')) 
+                };
+            }
+            
+            function updateChartHighlight(chart, sales) {
+                if (!chart) return;
+                const isModelChart = chart.canvas.id === 'modelCommissionChart';
+                
+                const tiers = isModelChart ? modelCommissionTiers : marketingCommissionTiers;
+                const baseBg = isModelChart ? 'rgba(16, 185, 129, 0.2)' : 'rgba(14, 165, 233, 0.2)';
+                const highlightBg = isModelChart ? 'rgba(5, 150, 105, 0.7)' : 'rgba(3, 105, 161, 0.7)';
+                
+                const newColors = getHighlightColors(sales, tiers, baseBg, highlightBg);
+                chart.data.datasets[0].backgroundColor = newColors.bg;
+                chart.data.datasets[0].borderColor = newColors.border;
+                chart.data.datasets[0].borderWidth = 2;
+                chart.update();
+            }
+
+            function createChart(ctx, label, labels, data, sales, tiers, baseBg, highlightBg) {
+                 const initialColors = getHighlightColors(sales, tiers, baseBg, highlightBg);
+                 return new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: label,
+                            data: data,
+                            backgroundColor: initialColors.bg,
+                            borderColor: initialColors.border,
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: '%' // Fixed unit
+                                },
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    title: (context) => label,
+                                    label: (context) => `${enLabels.chartYAxis} ${context.raw}%`
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function init() {
+                // Initialise charts
+                const modelCtx = document.getElementById('modelCommissionChart').getContext('2d');
+                modelChart = createChart(modelCtx,
+                    enLabels.modelChartLabel,
+                    enLabels.modelTiers,
+                    [0.5, 1], // Data: 0.5% and 1%
+                    parseFloat(modelSalesInput.value),
+                    modelCommissionTiers,
+                    'rgba(16, 185, 129, 0.2)', // Emerald Base
+                    'rgba(5, 150, 105, 0.7)'   // Emerald Highlight
+                );
+                
+                const marketingCtx = document.getElementById('marketingCommissionChart').getContext('2d');
+                marketingChart = createChart(marketingCtx,
+                    enLabels.marketingChartLabel,
+                    enLabels.marketingTiers,
+                    [5, 7, 9, 12, 15, 20], // Data: 5% to 20%
+                    parseFloat(marketingSalesInput.value),
+                    marketingCommissionTiers,
+                    'rgba(14, 165, 233, 0.2)', // Sky Base
+                    'rgba(3, 105, 161, 0.7)'   // Sky Highlight
+                );
+                
+                updateModelCalculator();
+                updateMarketingCalculator();
+            }
+            
+            init();
+        });
+    </script>
+</body>
+</html>
